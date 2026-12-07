@@ -1,13 +1,13 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en-GB" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Interactive Cat Benchmarking</title>
-<meta name="description" content="The same one-shot prompt given to fourteen AI models at maximum reasoning: build a realistic interactive 3D cat in three.js. Watch every cat in action and see scores, AI credit cost, tool and build method.">
+<meta name="description" content="The same one-shot prompt given to fifteen AI models at maximum reasoning: build a realistic interactive 3D cat in three.js. Watch every cat in action and see scores, AI credit cost, tool and build method.">
 <meta property="og:title" content="Interactive Cat Benchmarking">
-<meta property="og:description" content="Fourteen models, one prompt, one realistic interactive 3D cat each. Watch them in action, with scores, credit cost and build method.">
+<meta property="og:description" content="Fifteen models, one prompt, one realistic interactive 3D cat each. Watch them in action, with scores, credit cost and build method.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ryanbowie.github.io/cat-benchmarks/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2028%2028'%3E%3Crect%20width='28'%20height='28'%20rx='7'%20fill='%237653ae'/%3E%3Cpath%20d='M7%2021V9l5%204h4l5-4v12z'%20fill='%23fff'/%3E%3C/svg%3E">
@@ -24,7 +24,7 @@
   --bg:#f2f2f8; --bg2:#f8f7fc; --surface:#fff; --soft:#f2f2f8; --border:#e3dfed; --border-strong:#9285aa;
   --text:#102631; --muted:#52637a; --accent:#7653ae; --accent-hover:#58378b; --accent-soft:#eee8f7; --accent-fg:#fff;
   --link:#066bc7; --panel:rgba(255,255,255,.9); --shadow:0 18px 48px rgba(0,0,0,.12);
-  --copilot:#0877dd; --cowork:#b535c3; --good:#207346; --warn:#8c6208;
+  --copilot:#0877dd; --cowork:#b535c3; --local:#4d7c0f; --good:#207346; --warn:#8c6208;
   --font:"Segoe UI",Aptos,Calibri,-apple-system,BlinkMacSystemFont,sans-serif; --mono:Consolas,"Courier New",monospace;
   --header-h:3.5rem;
 }
@@ -33,7 +33,7 @@ html[data-theme="dark"] {
   --bg:#171717; --bg2:#222; --surface:#1f1f1f; --soft:#262626; --border:#3b3b3b; --border-strong:#858585;
   --text:#f2f2f2; --muted:#bdbdbd; --accent:#c3a0ef; --accent-hover:#debeff; --accent-soft:#2b2b2b; --accent-fg:#181818;
   --link:#80baff; --panel:rgba(31,31,31,.9); --shadow:0 18px 48px rgba(0,0,0,.4);
-  --copilot:#69aeff; --cowork:#ed8fea; --good:#4ade80; --warn:#fbbf24;
+  --copilot:#69aeff; --cowork:#ed8fea; --local:#a3e635; --good:#4ade80; --warn:#fbbf24;
 }
 *,*::before,*::after{box-sizing:border-box}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -235,7 +235,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <section id="cats">
     <div class="wrap">
       <h2>Meet the cats</h2>
-      <p class="sub">Each cat has a short clip recorded from its own page. Hit <b>Launch the live cat</b> to play with the real thing in a new tab (the HTML is in the repo, with sound). Fourteen live WebGL scenes at once would melt most machines, so clips it is.</p>
+      <p class="sub">Each cat has a short clip recorded from its own page. Hit <b>Launch the live cat</b> to play with the real thing in a new tab (the HTML is in the repo, with sound). Fifteen live WebGL scenes at once would melt most machines, so clips it is.</p>
       <div class="toolbar">
         <div class="seg" role="group" aria-label="Filter by build tool" id="filter">
           <button aria-pressed="true" data-f="all">All</button>
@@ -272,7 +272,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <div class="method">
         <div class="panel">
           <h3><span class="dot" style="background:var(--copilot)"></span>GitHub Copilot app</h3>
-          <p class="muted">          Five cats. Each model ran in its own fresh GitHub Copilot session at its highest available reasoning effort.</p>
+          <p class="muted">Twelve cats. Each model ran in its own fresh GitHub Copilot session at its highest available reasoning effort.</p>
                     <div class="flow"><span>Prompt</span><i>→</i><span>Plan</span><i>→</i><span>Write code</span><i>→</i><span>Build / bundle</span></div>
           <p class="small muted">Copilot sessions can run the shell, so several models set up a project and bundled it into one HTML file.</p>
         </div>
@@ -281,6 +281,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
           <p class="muted">Two cats. Claude Opus 5.5 (Cowork) and GPT-5.5 were tested in Microsoft Cowork rather than the GitHub Copilot app, and each delivered a single self-contained HTML file. Opus 5.5 was also run in GitHub Copilot, so you can compare the two harnesses.</p>
           <div class="flow"><span>Prompt</span><i>→</i><span>Single HTML file</span><i>→</i><span>Done</span></div>
           <p class="small muted">Different harness, different tools, so treat the credit comparison as indicative only.</p>
+        </div>
+        <div class="panel">
+          <h3><span class="dot" style="background:var(--local)"></span>Local model</h3>
+          <p class="muted">One cat. Qwen4 35B-A3B ran entirely on local hardware as a 3-bit GGUF quant, so there are no AI credits. It took about 66 minutes and roughly 14.7M tokens across 99 round trips.</p>
+          <div class="flow"><span>Prompt</span><i>→</i><span>Write / test loop</span><i>→</i><span>Single HTML file</span></div>
+          <p class="small muted">Shown as n/a for credits; token counts are in its card.</p>
         </div>
         <div class="panel">
           <h3>Ground rules</h3>
@@ -322,7 +328,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <script>
 const PROMPT = "Using no folder/local file context or previous session context Create a new realistic interactive 3d cat with three.js from scratch.";
-const TOOLS = { copilot:{label:'GitHub Copilot', c:'var(--copilot)'}, cowork:{label:'Microsoft Cowork', c:'var(--cowork)'} };
+const TOOLS = { copilot:{label:'GitHub Copilot', c:'var(--copilot)'}, cowork:{label:'Microsoft Cowork', c:'var(--cowork)'}, local:{label:'Local model', c:'var(--local)'} };
 const CATS = [
   { id:'claude-opus-5.5-copilot', name:'Claude Opus 5.5 (Copilot)', vendor:'Anthropic', tool:'copilot', credits:3309, kb:105, build:'Modular project → bundled', three:'three r186 · CDN',
     how:'Built as a modular project (sculpt, rig, coat, materials, scene, behaviour, interaction) and bundled into one file: the priciest run of the set.' },
@@ -330,6 +336,8 @@ const CATS = [
     how:'Written as one self-contained page and delivered straight from Cowork.' },
   { id:'claude-sonnet-5.5', name:'Claude Sonnet 5.5', vendor:'Anthropic', tool:'copilot', credits:2175, kb:682, build:'Modular project → bundled', three:'three · bundled',
     how:'A real project: SDF body, fur, coat, eyes, rig, behaviour and audio modules, bundled into one file.' },
+  { id:'qwen4-35b-a3b',     name:'Qwen4 35B-A3B (local)', vendor:'Alibaba', tool:'local', credits:null, kb:81, build:'Single HTML', three:'three r160 · CDN',
+    how:'Felix: run fully offline as a UD-Q3_K_XL GGUF quant (3B active parameters). It took about 66 minutes and 113 tool calls, using roughly 14.7M API tokens (163k output). Fur shells, five coats, eight actions and WASD walking, but a lumpy body, doubled paws and a bare floor.' },
   { id:'grok-4.7',          name:'Grok 4.7',          vendor:'xAI',       tool:'copilot', credits:848,  kb:68,  build:'Single HTML + vendored three', three:'three · local copy',
     how:'One HTML file with its own copy of three.js, with no network needed.' },
   { id:'gemini-4-argon',    name:'Gemini 4 Argon',    vendor:'Google',    tool:'copilot', credits:252,  kb:136, build:'Single HTML file', three:'three r164 · CDN',
@@ -384,6 +392,7 @@ const SCORES = {
   'fable-5.2':         {anatomy:5.7, fur:6.1, face:5.5, anim:5.5, inter:5.1, scene:5.5, perf:5.1},
   'gpt-6.2-astra':     {anatomy:5.5, fur:6.2, face:5.5, anim:5.0, inter:4.5, scene:5.5, perf:5.5},
   'gpt-6.2-sol':       {anatomy:5.3, fur:6.3, face:5.3, anim:4.8, inter:4.3, scene:5.3, perf:5.3},
+  'qwen4-35b-a3b':     {anatomy:2.2, fur:3.6, face:2.8, anim:3.4, inter:4.6, scene:2.6, perf:3.6},
   'gemini-4-neon':     {anatomy:1.8, fur:3.8, face:3.6, anim:3.0, inter:5.0, scene:5.2, perf:3.2},
   'gemini-4-carbon':   {anatomy:2.8, fur:3.6, face:3.0, anim:4.4, inter:6.0, scene:4.6, perf:3.2},
   'gpt-6.1-sol':       {anatomy:5.0, fur:4.8, face:4.6, anim:4.4, inter:4.8, scene:6.0, perf:5.6}
@@ -445,7 +454,7 @@ function render(){
     el.innerHTML=`
       <div class="chead">
         <div><h3>${c.name}</h3><div class="vendor">${c.vendor}</div></div>
-        <div class="credits"><span class="scorepill">${totalOf(c.id).toFixed(1)}<small>/ 10 · #${rankScore(c.id)}</small></span> <span class="muted">·</span> <b>${fmt(c.credits)}</b><span>${c.credits==null?'credits (not reported)':'AI credits'}</span></div>
+        <div class="credits"><span class="scorepill">${totalOf(c.id).toFixed(1)}<small>/ 10 · #${rankScore(c.id)}</small></span> <span class="muted">·</span> <b>${fmt(c.credits)}</b><span>${c.credits==null?(c.tool==='local'?'credits (local run)':'credits (not reported)'):'AI credits'}</span></div>
       </div>
       <div class="tags"><span class="tag tool" style="--c:${t.c}">${t.label}</span><span class="tag">${c.build}</span><span class="tag">${c.three}</span><span class="tag">${c.kb} KB</span>
         ${c.credits==null?'':`<span class="tag">#${rankOf(c.id)} by cost</span>`}</div>

@@ -1,4 +1,4 @@
-﻿# Cat Benchmarks
+# Cat Benchmarks
 
 An informal, fun benchmark: the same one-shot prompt given to several AI models at their highest reasoning setting.
 
@@ -17,6 +17,7 @@ An informal, fun benchmark: the same one-shot prompt given to several AI models 
 | Gemini 4 Carbon | GitHub Copilot | 3.9 | 658 |
 | GPT-5.5 | Microsoft Cowork | 3.5 | 105 |
 | Gemini 4 Neon | GitHub Copilot | 3.4 | 501 |
+| Qwen4 35B-A3B (UD-Q3_K_XL GGUF) | Local model | 3.2 | n/a (~14.7M tokens, 66 min) |
 | Grok 4.7 | GitHub Copilot | 2.5 | 848 |
 | Gemini 4 Argon | GitHub Copilot | 2.2 | 252 |
 | GPT-5.6 Sol | GitHub Copilot | 1.8 | 201 |
