@@ -14,8 +14,8 @@ An informal, fun benchmark: the same one-shot prompt given to several AI models 
 | GPT-6 Astra | GitHub Copilot | 5.3 | 832 |
 | GPT-6.2 Sol | GitHub Copilot | 5.2 | 161 |
 | GPT-6.1 Sol | GitHub Copilot | 5.0 | 179 |
-| MAI Code 2 | GitHub Copilot | 4.3 | 42 |
-| Gemini 4 Carbon | GitHub Copilot | 3.9 | 658 |
+| Gemini 4 Carbon | GitHub Copilot | 4.3 | 658 |
+| MAI Code 2 | GitHub Copilot | 3.9 | 42 |
 | GPT-5.5 | Microsoft Cowork | 3.5 | 105 |
 | Gemini 4 Neon | GitHub Copilot | 3.4 | 501 |
 | Qwen4 35B-A3B (UD-Q3_K_XL GGUF) | Local model | 3.2 | n/a (~14.7M tokens, 66 min) |
