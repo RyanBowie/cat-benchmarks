@@ -6,6 +6,7 @@ An informal, fun benchmark: the same one-shot prompt given to several AI models 
 
 | Model | Tool | Score /10 (provisional) | AI credits |
 |---|---|---|---|
+| GPT-6.3 Astra | GitHub Copilot | 6.3 | 2,155 |
 | Claude Opus 5.5 | GitHub Copilot | 5.9 | 3,309 |
 | Claude Opus 5.5 | Microsoft Cowork | 5.8 | 2,314 |
 | Claude Sonnet 5.5 | GitHub Copilot | 5.7 | 2,175 |
