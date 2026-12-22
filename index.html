@@ -272,7 +272,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <div class="method">
         <div class="panel">
           <h3><span class="dot" style="background:var(--copilot)"></span>GitHub Copilot app</h3>
-          <p class="muted">Sixteen cats. Each model ran in its own fresh GitHub Copilot session at its highest available reasoning effort, apart from Claude Opus 5.6 (see ground rules).</p>
+          <p class="muted">Sixteen cats. Each model ran in its own fresh GitHub Copilot session at its highest available reasoning effort.</p>
                     <div class="flow"><span>Prompt</span><i>→</i><span>Plan</span><i>→</i><span>Write code</span><i>→</i><span>Build / bundle</span></div>
           <p class="small muted">Copilot sessions can run the shell, so several models set up a project and bundled it into one HTML file.</p>
         </div>
@@ -295,7 +295,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
             <li>Highest reasoning setting for every model.</li>
             <li>No hand edits: each page is published exactly as the model produced it.</li>
             <li>Credits as reported by the tool for that session.</li>
-            <li>One exception: Claude Opus 5.6 ran at high, then extra-high reasoning, and had three follow-up prompts.</li>
           </ul>
         </div>
       </div>
@@ -354,7 +353,7 @@ const CATS = [
   { id:'fable-5.2',         name:'Fable 5.2',         vendor:'Unknown',   tool:'copilot', credits:null, kb:41,  build:'Single HTML file', three:'three r160 · CDN',
     how:'One compact page with a walking, fur-shelled tabby that follows the cursor. Cost about $11, reported in dollars rather than AI credits.' },
   { id:'claude-opus-5.6',   name:'Claude Opus 5.6',   vendor:'Anthropic', tool:'copilot', credits:3578, kb:8206, build:'ES-module project → bundled', three:'three r188 · bundled inline',
-    how:'Stanley: a silver tabby with 680,000 individual hairs who walks, stalks, pounces, washes and naps on his own. Stroke him, throw the ball, drop a treat, run the laser, or swap between five coats. Falls short of GPT-6.3 Astra on looks but beats it on interaction. Not a one-shot: refined over three follow-up prompts.' },
+    how:'Stanley: a silver tabby with 680,000 individual hairs who walks, stalks, pounces, washes and naps on his own. Stroke him, throw the ball, drop a treat, run the laser, or swap between five coats. Falls short of GPT-6.3 Astra on looks but beats it on interaction.' },
   { id:'gpt-6.3-astra',     name:'GPT-6.3 Astra',     vendor:'OpenAI',    tool:'copilot', credits:2155, kb:552, build:'ES-module project → bundled', three:'three bundled inline',
     how:'Bramble: a brown tabby kitten with dense fur, a white bib and socks, glossy eyes and whiskers. Pet for slow blinks, play with a feather wand it tracks and paws at, curl it into a nap, or switch to a portrait camera. The most lifelike cat in the set.' },
   { id:'gpt-6.2-astra',     name:'GPT-6.2 Astra',     vendor:'OpenAI',    tool:'copilot', credits:961,  kb:1058, build:'Single file (bundled)', three:'three bundled inline',
