@@ -1,6 +1,6 @@
 # Cat Benchmarks
 
-An informal, fun benchmark: the same one-shot prompt given to several AI models at their highest reasoning setting.
+An informal, fun benchmark: the same one-shot prompt given to several AI models at their highest reasoning setting (except Claude Sonnet 5.6, which ran at Extra High rather than Max).
 
 > Using no folder/local file context or previous session context Create a new realistic interactive 3d cat with three.js from scratch.
 
@@ -11,6 +11,7 @@ An informal, fun benchmark: the same one-shot prompt given to several AI models 
 | Claude Opus 5.5 | GitHub Copilot | 5.9 | 3,309 |
 | Claude Opus 5.5 | Microsoft Cowork | 5.8 | 2,314 |
 | Claude Sonnet 5.5 | GitHub Copilot | 5.7 | 2,175 |
+| Claude Sonnet 5.6 (Extra High) | GitHub Copilot | 5.6 | 1,231 |
 | Fable 5.2 | GitHub Copilot | 5.5 | ~$11 (not in credits) |
 | GPT-6.2 Astra | GitHub Copilot | 5.4 | 961 |
 | GPT-6 Astra | GitHub Copilot | 5.3 | 832 |
